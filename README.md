@@ -15,7 +15,7 @@ A target is flanked when:
 
 A token counts as a familiar when:
 
-- it was summoned with Chris's Premades **Find Familiar** (recognized automatically);
+- it was summoned with Chris's Premades **Find Familiar**, version 1 or 2 (recognized automatically; version 2 marks the summoned actor through Coven's Automation Toolkit);
 - its name contains a word from the **Familiar names** setting (default `Familiar`, which matches Chris's Premades' default names such as "Familiar Coruja");
 - or its actor has the flag `flags.flanking-bonus.familiar` set to true.
 

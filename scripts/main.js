@@ -168,7 +168,9 @@ function canSee(doc, target) {
 
 /**
  * Familiars never flank (companions and other summons do). A token is a familiar when:
- * - Chris's Premades summoned it with Find Familiar (listed in the caster's "findFamiliar" effect);
+ * - Chris's Premades 1 summoned it with Find Familiar (listed in the caster's "findFamiliar" effect);
+ * - Chris's Premades 2 summoned it with Find Familiar (Coven's Automation Toolkit marks the summoned actor with
+ *   `flags.cat.summon.identifier` "find-familiar");
  * - its name contains one of the words in the "Familiar names" setting;
  * - its actor has the flag `flags.flanking-bonus.familiar`.
  * @param {Token|TokenDocument} token
@@ -178,6 +180,7 @@ export function isFamiliar(token, familiars = familiarTokenIds()) {
   const doc = docOf(token);
   if (familiars.has(doc.id)) return true;
   if (doc.actor?.getFlag(MODULE_ID, "familiar")) return true;
+  if (/familiar/i.test(doc.actor?.flags?.cat?.summon?.identifier ?? "")) return true;
   const words = game.settings.get(MODULE_ID, "familiarNames").split(",").map(w => w.trim().toLowerCase()).filter(Boolean);
   const names = [doc.name, doc.actor?.name].filter(Boolean).map(n => n.toLowerCase());
   return words.some(w => names.some(n => n.includes(w)));
